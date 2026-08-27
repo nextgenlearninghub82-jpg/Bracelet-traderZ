@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bracelet Traderz | Handmade Bracelets</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff8fb;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #111, #7b1e4b);
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      font-size: 35px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 16px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    .hero h2 {
+      font-size: 28px;
+      color: #7b1e4b;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      margin-bottom: 20px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.1);
+      padding-bottom: 20px;
+    }
+
+    .card .photo {
+      height: 210px;
+      background: linear-gradient(135deg, #eee, #f8dce8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+    }
+
+    .card h3 {
+      padding: 15px 15px 5px;
+    }
+
+    .card p {
+      padding: 5px 15px;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    .price {
+      color: #c2185b;
+      font-size: 21px;
+      font-weight: bold;
+    }
+
+    button {
+      border: none;
+      background: #c2185b;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 15px;
+      margin: 12px 15px 0;
+    }
+
+    button:hover {
+      background: #8e1644;
+    }
+
+    .order-section {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .order-section h2 {
+      text-align: center;
+      color: #7b1e4b;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
+    textarea {
+      height: 90px;
+      resize: vertical;
+    }
+
+    .order-btn {
+      width: 100%;
+      margin: 20px 0 0;
+      background: #25D366;
+      font-size: 17px;
+    }
+
+    .order-btn:hover {
+      background: #1da851;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Bracelet Traderz</h1>
+  <p>✨ Handmade • Custom • Made With Love ✨</p>
+</header>
+
+<section class="hero">
+  <h2>Find Your Perfect Bracelet 💎</h2>
+  <p>Beautiful handcrafted bracelets for friends, couples and special occasions.</p>
+</section>
+
+<section class="products">
+
+  <div class="card">
+    <div class="photo">💖</div>
+    <h3>Custom Name Bracelet</h3>
+    <p><span class="old-price">Rs. 500</span></p>
+    <p class="price">Rs. 350</p>
+    <button onclick="selectProduct('Custom Name Bracelet', 350)">
+      Order Now
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="photo">💑</div>
+    <h3>Couple Bracelet</h3>
+    <p><span class="old-price">Rs. 850</span></p>
+    <p class="price">Rs. 600</p>
+    <button onclick="selectProduct('Couple Bracelet', 600)">
+      Order Now
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="photo">👫</div>
+    <h3>Triplet Bracelet</h3>
+    <p><span class="old-price">Rs. 450</span></p>
+    <p class="price">Rs. 270</p>
+    <button onclick="selectProduct('Triplet Bracelet', 270)">
+      Order Now
+    </button>
+  </div>
+
+  <div class="card">
+    <div class="photo">🌸</div>
+    <h3>Gajra Bracelet</h3>
+    <p><span class="old-price">Rs. 1100</span></p>
+    <p class="price">Rs. 750</p>
+    <button onclick="selectProduct('Gajra Bracelet', 750)">
+      Order Now
+    </button>
+  </div>
+
+</section>
+
+<section class="order-section">
+
+  <h2>🛍️ Place Your Order</h2>
+
+  <label>Product</label>
+  <input type="text" id="product" readonly>
+
+  <label>Price</label>
+  <input type="text" id="price" readonly>
+
+  <label>Your Name</label>
+  <input type="text" id="customerName" placeholder="Enter your name">
+
+  <label>WhatsApp Number</label>
+  <input type="tel" id="phone" placeholder="03XXXXXXXXX">
+
+  <label>Custom Name / Text</label>
+  <input type="text" id="customName" placeholder="Name to put on bracelet">
+
+  <label>Bead / Bracelet Color</label>
+  <input type="text" id="color" placeholder="Example: Black & White">
+
+  <label>Quantity</label>
+  <input type="number" id="quantity" value="1" min="1">
+
+  <label>City</label>
+  <input type="text" id="city" placeholder="Your city">
+
+  <label>Complete Address</label>
+  <textarea id="address" placeholder="Enter your complete delivery address"></textarea>
+
+  <label>Additional Instructions</label>
+  <textarea id="instructions" placeholder="Any special request?"></textarea>
+
+  <button class="order-btn" onclick="sendOrder()">
+    📱 Order on WhatsApp
+  </button>
+
+</section>
+
+<footer>
+  <p>© 2026 Bracelet Traderz</p>
+  <p>Handcrafted with ❤️</p>
+</footer>
+
+<script>
+
+  /*
+    IMPORTANT:
+    Replace the number below with your own WhatsApp number.
+
+    Pakistan example:
+    923001234567
+
+    Do NOT put + or spaces.
+  */
+
+  const whatsappNumber = "923454735017";
+
+
+  function selectProduct(productName, productPrice) {
+
+    document.getElementById("product").value = productName;
+
+    document.getElementById("price").value =
+      "Rs. " + productPrice;
+
+    document.querySelector(".order-section")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+
+
+  function sendOrder() {
+
+    const product =
+      document.getElementById("product").value;
+
+    const price =
+      document.getElementById("price").value;
+
+    const customerName =
+      document.getElementById("customerName").value;
+
+    const phone =
+      document.getElementById("phone").value;
+
+    const customName =
+      document.getElementById("customName").value;
+
+    const color =
+      document.getElementById("color").value;
+
+    const quantity =
+      document.getElementById("quantity").value;
+
+    const city =
+      document.getElementById("city").value;
+
+    const address =
+      document.getElementById("address").value;
+
+    const instructions =
+      document.getElementById("instructions").value;
+
+
+    if (!product) {
+      alert("Please select a bracelet first.");
+      return;
+    }
+
+    if (!customerName || !phone || !city || !address) {
+      alert("Please fill in your name, WhatsApp number, city and address.");
+      return;
+    }
+
+
+    const message =
+`🛍️ NEW ORDER - BRACELET TRADERZ
+
+📦 Product: ${product}
+💰 Price: ${price}
+🔢 Quantity: ${quantity}
+
+👤 Customer: ${customerName}
+📱 WhatsApp: ${phone}
+
+✍️ Custom Name/Text: ${customName || "None"}
+🎨 Color: ${color || "Not specified"}
+
+🏙️ City: ${city}
+📍 Address: ${address}
+
+📝 Instructions:
+${instructions || "None"}
+
+Thank you!`;
+
+
+    const whatsappURL =
+      "https://wa.me/" +
+      whatsappNumber +
+      "?text=" +
+      encodeURIComponent(message);
+
+
+    window.open(whatsappURL, "_blank");
+  }
+
+</script>
+
+</body>
+</html>
